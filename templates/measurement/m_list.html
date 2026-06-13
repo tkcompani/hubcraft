@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+
+
+{% block title %}My Measurements{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">My Measurements &middot; ({{ total }})</h2>
+
+<div>
+    {% for m in measurements %}
+        <div class="card text-primary p-3 mt-2">
+            <p class="fw-bold">Title: {{ m.title }}</p>
+            <p>Designer: {{ m.designer.username }}</p> <br>
+            <p>Shirt: {{ m.shirt_measurement }}</p>
+            <p>Trouser: {{ m.trouser_measurement }}</p>
+        </div>
+    {% empty %}
+        No measurements yet :( !
+    {% endfor %}
+</div>
+
+{% endblock content %}

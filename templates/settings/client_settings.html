@@ -1,0 +1,35 @@
+{% extends '_base.html' %}
+
+{% block title %}Settings{% endblock title %}
+
+{% block content %}
+
+<div>
+    <h1 class="m-5">Settings</h1>
+
+    <p class="lead mx-5">General</p>
+    <div class="card w-75 alcent p-2">
+        -- general settings opts here! --
+    </div>
+
+    <p class="lead mx-5">Account</p>
+    <div class="card w-75 alcent p-2">
+        -- account settings opts here! --
+    </div>
+
+    <p class="lead mx-5">Security</p>
+    <div class="card w-75 alcent p-2">
+        -- security settings opts here! --
+    </div>
+
+    <p class="lead m-5">Exit platform</p>
+    <div class="alcent">
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn br-20 btn-outline-danger shadow">Sign Out</button>
+        </form>
+    </div>
+</div>
+
+{% endblock content %}
+

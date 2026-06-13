@@ -1,0 +1,18 @@
+{% extends "_base.html" %}
+
+{% block title %}My Designers{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">({{ total_orders }}) orders for ({{ total_designers }}) designers:</h2>
+
+<div class="card p-2">
+    {% for designer in all_designers %}
+        <a href="{% url 'public_designer_profile' designer %}" class="text-decoration-none">
+            &middot; {{ designer }}</a>
+    {% endfor %}
+</div>
+
+{% endblock content %}
+
+

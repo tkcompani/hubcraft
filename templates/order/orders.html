@@ -1,0 +1,42 @@
+{% extends "_base.html" %}
+
+{% block title %}Orders{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">My Orders</h2>
+
+<div class="m-3 p-3">
+    {% for order in orders %}
+        {% if user.client_profile %}
+            <a href="{% url 'order_detail' order.pk %}" class="text-decoration-none">
+                <div class="card bg-dnyt text-white mt-3 br-20 p-3">
+                    <div class="card-header">
+                        <h6 class="fw-bold text-primary">{{ order.order_item_name }}</h6>
+                        <p class="">OrderID: #{{ order.order_id }}</p>
+                        <p class="">Designer: {{ order.order_designer }}</p>
+                        <p class="">Status: {{ order.order_status }}</p>
+                    </div>
+                    <p class="card-footer text-secondary">Date: {{ order.created_at }}</p>
+                </div>
+            </a>
+        {% elif user.designer_profile %}
+            <a href="{% url 'order_detail' order.pk %}" class="text-decoration-none">
+                <div class="card bg-dnyt text-white mt-3 br-20 p-3">
+                    <div class="card-header">
+                        <h6 class="fw-bold text-primary">{{ order.order_item_name }}</h6>
+                        <p class="">OrderID: #{{ order.order_id }}</p>
+                        <p class="">Client: {{ order.order_maker }}</p>
+                        <p class="">Status: {{ order.order_status }}</p>
+                    </div>
+                    <p class="card-footer text-secondary">Date: {{ order.created_at }}</p>
+                </div>
+            </a>    
+        {% endif %}
+    {% empty %}
+        No orders here yet <strong>:(</strong> !
+    {% endfor %}
+</div>
+
+{% endblock content %}
+

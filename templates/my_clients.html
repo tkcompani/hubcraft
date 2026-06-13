@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+
+{% block title %}My Clients{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">({{ total_orders }}) orders from ({{ total_clients }}) clients:</h2>
+
+<div class="card p-2">
+    {% for client in all_clients %}
+        <a href="{% url 'public_client_profile' client %}" class="text-decoration-none">&middot; {{ client }}</a>
+    {% empty %}
+        <p>You have no client yet <strong>:(</strong> !</p>
+    {% endfor %}
+</div>
+
+{% endblock content %}
+
+

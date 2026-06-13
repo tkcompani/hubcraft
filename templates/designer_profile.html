@@ -1,0 +1,42 @@
+{% extends "_base.html" %}
+
+{% block title %}{{ user.username }} | Profile{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">Profile</h2>
+
+<div class="mt-5 card text-center w-50 h-50 shadow-lg alcent">
+    <p>
+        {% if user.designer_profile.profile_picture %}
+            <img src="{{ user.designer_profile.profile_picture.url }}" 
+            alt="user profile image" class="mt-4 profile">
+        {% endif %}
+    <strong>&middot; {{ user.account_type }}</strong>
+    </p>
+    <p>Full Name: {{ user.designer_profile.full_name }}</p>
+    <p>Brand: {{ user.designer_profile.brand_name }}</p>
+    <p>Currency: {{ user.designer_profile.currency }}</p>
+
+    <a href="{% url 'designer_profile_edit' %}" class="mt-3 m-3 alcent btn btn-primary">Edit</a>
+</div>
+
+<h4 class="p-4">My Works</h4>
+
+<div class=" mx-3">
+    <div class="col card w-25 text-center p-2 m-3 shadow">
+        {% for work in works %}
+            {% if work.work_image %}
+                <img src="{{ work.work_image.url }}" alt="{{ work.title }}" 
+                     class="card-img-top works-img br-20 mt-1">
+            {% endif %}
+            <p class="fw-bold">{{ work.title }}</p>
+            <p>{{ work.created_at }} &middot; <span class="text-muted">by {{ work.owner }}</span></p>
+            <a href="{% url 'work_detail' work.pk %}" class="btn btn-primary m-1">Details</a>
+            <a class="btn bg-dnyt text-white m-1" href="{% url 'work_edit' work.pk %}">Edit</a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}
+

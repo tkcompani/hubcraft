@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+
+{% block title %}Review Designer{% endblock title %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<div class="alcent w-50">
+    <h2 class="m-4">Review {{ designer.username }}</h2>
+
+    <form method="post" class="form-control">
+        {% csrf_token %}
+
+        <label class="form-label m-3">Rating</label>
+        <select name="rating" class="form-select">
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+
+        <br><br>
+
+        <label class="form-label">Comment</label>
+        <textarea name="comment"></textarea>
+
+        <br><br>
+
+        <button type="submit" class="btn-sm bg-dnyt text-white">Submit</button>
+    </form>
+</div>
+
+{% endblock content %}
+

@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+
+{% block title %}Designer Dashboard{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">Welcome {{ user.username }}, to the designer's dashboard!</h2>
+
+<div class="mt-5">
+    <h5>
+        Measurements:
+    </h5>
+    {% for measurement in measurements  %}
+        <p>- <a href="">{{ measurement.title }}</a> for {{ measurement.client }}</p>
+    {% empty %}
+        No records yet <strong>:(</strong> !
+    {% endfor %}
+
+    <h5 class="mt-3">
+        Orders:
+    </h5>
+    {% for order in orders %}
+        <p>- <a href="{% url 'order_detail' order.pk %}">{{ order.order_item_name }}</a> 
+            from <a href="{% url 'public_client_profile' order.order_maker.username %}">{{ order.order_maker }}</a></p>
+    {% empty %}
+        No orders yet <strong>:(</strong> !
+    {% endfor %}
+</div>
+
+{% endblock content %}
+

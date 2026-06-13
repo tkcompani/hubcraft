@@ -1,0 +1,28 @@
+{% extends "_base.html" %}
+
+{% block title %}Client Dashboard{% endblock title %}
+
+{% block content %}
+
+<h2 class="p-5">Welcome to the client's dashboard! {{ user.email }}</h2>
+
+<div>
+    <h5>
+        Measurements:
+    </h5>
+    {% for measurement in user_measurements  %}
+        <p>- My measurements for <a href="">{{ measurement.title }}</a></p>
+    {% empty %}
+        Nothing here yet :) !
+    {% endfor %}
+
+    <h5> <br> 
+        Orders:
+    </h5>
+    {% for order in orders %}
+        <p>-You ordered <a href="{% url 'order_detail' order.pk %}">{{ order.order_item_name }}</a> at {{ order.created_at }}</p>
+    {% endfor %}
+</div>
+
+{% endblock content %}
+

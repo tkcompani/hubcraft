@@ -1,0 +1,49 @@
+.drop-down-menu {
+    background-color: lightgrey;
+}
+
+.bg-dnyt {
+    background-color: #0f172a;
+}
+
+.alcent {
+    align-self: center;
+    justify-self: center;
+}
+
+.profile {
+    border-radius: 50px;
+    border: 2px solid #0f172a;
+    width: 75px;
+    height: 75px;
+}
+
+.br-20 {
+    border-radius: 20px;
+}
+
+.bg-dnyt-hover :hover {
+    color: #4378f5d5;
+    background-color: #0f172a;
+}
+
+
+.hr-dark {
+    color: #0f172a;
+}
+
+.sbar-item-hover :hover {
+    color: blue;
+    background-color: rgb(247, 247, 248);
+    border-radius: 15px;
+}
+
+.dnyt-btn-hover :hover {
+    background-color: white;
+    color: blue;
+}
+
+.works-img {
+    width: 55px;
+    height: 55px;
+}

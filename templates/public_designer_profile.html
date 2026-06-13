@@ -1,0 +1,62 @@
+{% extends "_base.html" %}
+
+{% block title %}{{ profile.user.username }}'s Profile{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">Profile</h2>
+
+<div class="card alcent w-75 text-center shadow-lg mt-5">
+    <p>
+        {% if profile.profile_picture %}
+            <img class="mt-4 profile" src="{{ profile.profile_picture.url }}" 
+            alt="user's profile image">
+        {% endif %} <!--TO DO add a user profile logo for empty profiles-->
+    </p>
+    <p>Name: {{ profile.full_name }}</p>
+    <p>Brand Name: {{ profile.brand_name }}</p>
+    <p>Rating: <span class="text-warning fw-bold">&star;</span>{{ average_rating }} | <a class="btn btn-outline-success" 
+        href="{% url 'review_new' profile.user.username %}" 
+        style="border: 2px solid green; border-radius: 15px;">
+        Rate designer
+    </a></p>
+  
+    <br> <a href="{% url 'order_new' profile.user.username %}" 
+    class="btn bg-dnyt text-white m-3 mt-3 alcent">Order from this designer</a>
+</div>
+
+<h5 class="mt-4">Explore Works of {{ profile.user.username }}</h5>
+<div class="row">
+    {% for work in works %}
+        <div class="card w-25 m-4 bg-gradient">
+            <p class="fw-bold">{{ work.title }}</p>
+            <p>{{ work.description }}</p>
+            <p>{{ work.created_at }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<hr>
+
+<div>
+    <h5 class="m-3">Reviews</h5>
+    {% for review in reviews %}
+    <div class="card bg-dnyt text-white m-2">
+        <p class="fw-bold card-header">{{ review.user.username }} <span class="text-warning mx-2">&star;</span>{{ review.rating }}.0</p>
+        <p class="card-text mx-4">{{ review.comment }}</p>
+        <p class="card-footer text-secondary mx-2">
+            {{ review.created_at }} {% if user.username == review.user.username %}&middot;
+            <a href="{% url 'review_new' profile.user.username %}" class="text-decoration-none">
+                Rewrite review
+            </a>
+            {% endif %}
+        </p>
+    </div>
+    {% empty %}
+        No reviews yet <strong>:)</strong> !
+    {% endfor %}
+</div>
+
+
+{% endblock content %}
+

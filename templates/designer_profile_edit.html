@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+
+{% block title %}Profile Edit{% endblock title %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<h2 class="m-5">Profile Edit</h2>
+
+<div>
+    <form method="post" enctype="multipart/form-data" class="form-control m-2 w-50 alcent">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary bg-gradient m-2">Save</button>
+    </form>
+</div>
+
+{% endblock content %}
+

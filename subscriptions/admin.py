@@ -1,0 +1,10 @@
+from django.contrib import admin
+from .models import Subscription
+
+class SubscriptionAdmin(admin.ModelAdmin):
+    model = Subscription
+    list_display = ('user', 'subscription_type',)
+
+#register models
+admin.site.register(Subscription, SubscriptionAdmin)
+

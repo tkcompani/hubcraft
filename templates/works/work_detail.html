@@ -1,0 +1,22 @@
+{% extends "_base.html" %}
+
+{% block title %}Detail | {{ work.title }}{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">{{ work.title }}</h2>
+
+<div class="p-2">
+    {% if work.work_image %}
+        <img src="{{ work.work_image.url }}" alt="{{ work.title }}" class="w-25 h-25 br-20 m-3 alcent">
+    {% endif %}
+    <p>{{ work.description }}</p>
+    <p>Completion stat.: {% if work.is_completed %}Completed{% else %}Ongoing project{% endif %}</p>
+    <p>Date: {{ work.created_at }}</p>
+
+    <a href="{% url 'work_edit' work.pk %}" class="btn btn-primary bg-gradient m-2">Edit</a>
+    <a href="" class="btn btn-danger m-2">Delete</a>
+</div>
+
+{% endblock content %}
+

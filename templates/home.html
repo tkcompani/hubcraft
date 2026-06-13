@@ -1,0 +1,73 @@
+{% extends '_base.html' %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<div class="container-xl mx-5 px-5">
+{% if user.is_authenticated %}
+    <h2 class="display-4 mt-3">Welcome Back, {% if user.email %}{{ user.email }}{% else %}{{ user.username }}{% endif %}!</h2>
+    {% if user.designer_profile %}
+        <p class="lead">Take orders and get paid on successful works.</p>
+    {% elif user.client_profile %}
+        <p class="lead">Find professionals designers to get your needs fulfilled.</p>
+    {% endif %}
+
+    <hr class="hr-dark">
+
+{% else %}
+    <h2 class="display-4 mt-3">Welcome to Hubcraft!</h2>
+    <p class="lead">The Platform Many Designers Wish to join. Get hired as a designer or Hire designers to get the job done.</p>
+    <div class="row pt-5 mx-3 px-3">
+        <a href="{% url 'login' %}" class="btn btn-outline-dark col">Get started</a>
+        <a href="{% url 'signup' %}" class="btn btn-primary col">Sign Up</a>
+    </div>
+</div> <br> <hr>
+{% endif %}
+
+<!--Work cards-->
+{% if user.client_profile %}
+    <h5 class="m-2">Works By Our Hardworking Designers</h5>
+{% elif user.designer_profile %}
+    <h5>Start Attracting Client By Showcasing Your Works!</h5>
+{% else %}
+    <h5 class="m-5">Works By Our Registered Designers.</h5>
+{% endif %}
+
+<div class="row mx-3">
+    {% if user.is_authenticated %}
+        {% if user.client_profile %}
+            {% for work in works %}
+                <a class="card m-4 w-25 text-decoration-none text-dark bg-gradient br-20 shadow" 
+                        href="{% url 'public_designer_profile' work.owner.username %}">
+                    {% if work.work_image %}
+                        <img src="{{ work.work_image.url }}" alt="{{ work.title }}" 
+                             class="card-img-top works-img br-20 mt-1">
+                    {% endif %}
+                    <p class="fw-bold">{{ work.title }}</p>
+                    <p>{{ work.created_at }} &middot; <span class="text-muted">by {{ work.owner }}</span></p>
+                </a>
+            {% endfor %}
+        {% elif user.designer_profile %}
+            <a href="{% url 'work_new' %}" class="btn bg-dnyt text-white w-25 m-3">Add new work</a>
+        {% endif %}
+    {% else %}
+            {% for work in works %}
+                <a class="card w-25 m-4 text-decoration-none text-dark bg-gradient" href="{% url 'login' %}">
+                    <p>{{ work.title }}</p>
+                    <p>{{ work.created_at }} &middot; by {{ work.owner }}</p>
+                </a>
+            {% endfor %}
+    {% endif %}
+
+</div>
+
+
+<!--script for handling card onclick event-->
+<script>
+    function redirectToPage (url) {
+        window.location.href = url;
+    }
+</script>
+
+{% endblock content %}
+
