@@ -9,7 +9,7 @@ class Order(models.Model):
     #lists
     ORDER_STATUS = (
         ('PENDING', 'pending'),
-        ('IN PROGRESS', 'in progress'),
+        ('PROCESSING', 'processing'),
         ('DELIVERED', 'delivered'),
         ('CANCELLED', 'cancelled'),
     )
@@ -46,4 +46,20 @@ class Order(models.Model):
 
     def get_absolute_url(self):
         return reverse('orders')
+
+class OrderPayment(models.Model):
+    STATUS = (
+        ("PAID", "paid"),
+        ("PENDING", "pending"),
+    )
+
+    order = models.OneToOneField(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="pay_order",
+    )
+
+    price = models.DecimalField(decimal_places=2, max_digits=9)
+    status = models.CharField(choices=STATUS)
+
 
