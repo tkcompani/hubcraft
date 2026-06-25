@@ -3,26 +3,80 @@
 {% block title %}Client Dashboard{% endblock title %}
 
 {% block content %}
-
-<h2 class="p-5">Welcome to the client's dashboard! {{ user.email }}</h2>
-
-<div>
-    <h5>
-        Measurements:
-    </h5>
-    {% for measurement in user_measurements  %}
-        <p>- My measurements for <a href="">{{ measurement.title }}</a></p>
-    {% empty %}
-        Nothing here yet :) !
-    {% endfor %}
-
-    <h5> <br> 
-        Orders:
-    </h5>
-    {% for order in orders %}
-        <p>-You ordered <a href="{% url 'order_detail' order.pk %}">{{ order.order_item_name }}</a> at {{ order.created_at }}</p>
-    {% endfor %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">Client dashboard</h2>
+    <p class="text-muted mb-0">Welcome back, {{ user.username }}. Here is a quick view of your recent activity.</p>
 </div>
 
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h5 class="fw-semibold mb-1">Wallet</h5>
+                        <p class="text-muted mb-0">Available balance for your account.</p>
+                    </div>
+                    <div class="text-end">
+                        <div class="display-6 fw-bold">GHS {{ wallet.balance }}</div>
+                        <div class="text-muted small">Ready to use</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold mb-3">Transaction history</h5>
+                <div class="d-flex flex-column gap-2">
+                    <div class="soft-panel p-3">
+                        <div class="fw-semibold">Order payment</div>
+                        <div class="text-muted small">Your completed payments will appear here.</div>
+                    </div>
+                    <div class="soft-panel p-3">
+                        <div class="fw-semibold">Wallet top-up</div>
+                        <div class="text-muted small">Balance activity will appear once your backend is connected.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold mb-3">Measurements</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for measurement in user_measurements %}
+                        <div class="soft-panel p-3">
+                            <div class="fw-semibold">{{ measurement.title }}</div>
+                            <div class="text-muted small">Saved for your next order</div>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">No measurements saved yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold mb-3">Orders</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for order in orders %}
+                        <div class="soft-panel p-3">
+                            <div class="fw-semibold">{{ order.order_item_name }}</div>
+                            <div class="text-muted small">Placed {{ order.created_at }}</div>
+                            <a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-dark btn-sm mt-2">View order</a>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">No orders yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock content %}
 

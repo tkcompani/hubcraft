@@ -3,20 +3,31 @@
 {% block title %}Clients Measurements{% endblock title %}
 
 {% block content %}
-
-<h2 class="mt-5 m-5">My Measurements &middot; ({{ total }}) 
-    <a href="{% url 'measurements:add_cm' %}" class="btn btn-primary">+ Add new</a></h2>
-
-<div>
-    {% for m in measurements %}
-        <div class="card text-primary p-2">
-            <p class="fw-bold">Title: {{ m.title }}</p> <br>
-            <p>Shirt: {{ m.shirt_measurement }}</p>
-            <p>Trouser: {{ m.trouser_measurement }}</p>
-        </div>
-    {% empty %}
-        No measurements yet :) !
-    {% endfor %}
+<div class="page-hero d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+        <h2 class="fw-bold mb-2">My measurements</h2>
+        <p class="text-muted mb-0">You have {{ total }} saved measurement set{{ total|pluralize }}.</p>
+    </div>
+    <a href="{% url 'measurements:add_cm' %}" class="btn btn-dark">+ Add new</a>
 </div>
 
+<div class="row g-4">
+    {% for m in measurements %}
+        <div class="col-lg-6 col-md-12">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-semibold mb-2">{{ m.title }}</h5>
+                    <p class="mb-1"><strong>Shirt:</strong> {{ m.shirt_measurement }}</p>
+                    <p class="mb-0"><strong>Trouser:</strong> {{ m.trouser_measurement }}</p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body text-muted">No measurements yet.</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
 {% endblock content %}

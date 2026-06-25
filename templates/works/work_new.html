@@ -5,16 +5,21 @@
 {% load crispy_forms_tags %}
 
 {% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="fw-bold mb-3">Add a new work</h2>
+                <p class="text-muted">Share your latest project and make it visible to your audience.</p>
 
-<h2 class="m-5">Add New Work</h2>
-
-<div class="card w-50 alcent">
-    <form method="post" enctype="multipart/form-data" class="form-control">
-        {% csrf_token %}
-        {{ form|crispy }}
-        <button type="submit" class="btn btn-primary m-2">Create work</button>
-    </form>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-dark mt-3">Create work</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
-
 {% endblock content %}
 

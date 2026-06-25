@@ -3,16 +3,20 @@
 {% block title %}My Designers{% endblock title %}
 
 {% block content %}
-
-<h2 class="m-5">({{ total_orders }}) orders for ({{ total_designers }}) designers:</h2>
-
-<div class="card p-2">
-    {% for designer in all_designers %}
-        <a href="{% url 'public_designer_profile' designer %}" class="text-decoration-none">
-            &middot; {{ designer }}</a>
-    {% endfor %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">My designers</h2>
+    <p class="text-muted mb-0">You have {{ total_orders }} orders across {{ total_designers }} designer{{ total_designers|pluralize }}.</p>
 </div>
 
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        {% for designer in all_designers %}
+            <a href="{% url 'public_designer_profile' designer %}" class="d-block text-decoration-none py-2 border-bottom">• {{ designer }}</a>
+        {% empty %}
+            <p class="text-muted mb-0">No designers yet.</p>
+        {% endfor %}
+    </div>
+</div>
 {% endblock content %}
 
 

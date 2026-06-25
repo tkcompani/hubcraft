@@ -3,17 +3,20 @@
 {% block title %}My Clients{% endblock title %}
 
 {% block content %}
-
-<h2 class="m-5">({{ total_orders }}) orders from ({{ total_clients }}) clients:</h2>
-
-<div class="card p-2">
-    {% for client in all_clients %}
-        <a href="{% url 'public_client_profile' client %}" class="text-decoration-none">&middot; {{ client }}</a>
-    {% empty %}
-        <p>You have no client yet <strong>:(</strong> !</p>
-    {% endfor %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">My clients</h2>
+    <p class="text-muted mb-0">You have {{ total_orders }} orders from {{ total_clients }} client{{ total_clients|pluralize }}.</p>
 </div>
 
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        {% for client in all_clients %}
+            <a href="{% url 'public_client_profile' client %}" class="d-block text-decoration-none py-2 border-bottom">• {{ client }}</a>
+        {% empty %}
+            <p class="text-muted mb-0">No clients yet.</p>
+        {% endfor %}
+    </div>
+</div>
 {% endblock content %}
 
 

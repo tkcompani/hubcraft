@@ -13,6 +13,7 @@ class Wallet(models.Model):
     )
 
     balance = models.DecimalField(decimal_places=2, max_digits=12, default=0.00)
+    pending_balance = models.DecimalField(decimal_places=2, max_digits=12, default=0.00)
     created_at = models.DateTimeField(auto_now_add=True)
 
 class ReservedAccount(models.Model):

@@ -1,49 +1,187 @@
-.drop-down-menu {
-    background-color: lightgrey;
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    color: #0f172a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-shell {
+    min-height: 100vh;
 }
 
 .bg-dnyt {
     background-color: #0f172a;
 }
 
-.alcent {
-    align-self: center;
-    justify-self: center;
+.navbar {
+    padding: 0.9rem 0;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+    color: #fff;
 }
 
 .profile {
-    border-radius: 50px;
-    border: 2px solid #0f172a;
-    width: 75px;
-    height: 75px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+}
+
+.profile-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.profile-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    align-items: start;
+}
+
+.sidebar {
+    display: block;
+    position: sticky;
+    top: 1rem;
+    height: calc(100vh - 2rem);
+}
+
+.sidebar-inner {
+    display: block;
+    background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 1.25rem 1rem;
+    height: 100%;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar .nav {
+    gap: 0.35rem !important;
+}
+
+.sidebar-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+}
+
+.sidebar-link {
+    display: block;
+    text-decoration: none;
+    color: #e2e8f0;
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(67, 120, 245, 0.2);
+}
+
+.main-content {
+    padding-bottom: 1rem;
+}
+
+.content-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.page-hero {
+    padding: 1rem 0 1.25rem;
+}
+
+.soft-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.work-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.work-image {
+    height: 180px;
+    object-fit: cover;
+    background: #f1f5f9;
 }
 
 .br-20 {
     border-radius: 20px;
 }
 
-.bg-dnyt-hover :hover {
+.bg-dnyt-hover:hover {
     color: #4378f5d5;
     background-color: #0f172a;
 }
-
 
 .hr-dark {
     color: #0f172a;
 }
 
-.sbar-item-hover :hover {
-    color: blue;
-    background-color: rgb(247, 247, 248);
-    border-radius: 15px;
-}
-
-.dnyt-btn-hover :hover {
+.dnyt-btn-hover:hover {
     background-color: white;
-    color: blue;
+    color: #4378f5d5;
 }
 
 .works-img {
     width: 55px;
     height: 55px;
 }
+
+@media (max-width: 992px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+}
+

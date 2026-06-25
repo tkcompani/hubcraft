@@ -5,134 +5,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Hubcraft{% endblock title %}</title>
-    <!--CSS/BOOTSTRAP-->
-    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}?v=20260625">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20260625">
 </head>
-<body class="mx-2 bg-light">
-    <nav class="navbar navbar-expand-lg bg-dnyt p-3 br-20 fixed-top">
-        <div class="container-fluid">
-            <!--Brand-->
-            <a class="navbar-brand text-decoration-none fw-bold" href="{% url 'home' %}">◎ HubCraft</a>
-            <!--Right side-->
-            <div class="ms-auto dropdown">
-                
-                    <!--user profile image-->
-                    {% if user.designer_profile %}
-                        {% if user.designer_profile.profile_picture %}
-                            <a href="{% url 'profile' %}"><img src="{{ user.designer_profile.profile_picture.url }}" 
-                            alt="user profile" class="navbar-item profile">
-                        {% endif %}
-                    {% elif user.client_profile %}
-                        {% if user.client_profile.profile_picture %}
-                            <a href="{% url 'profile' %}"><img src="{{ user.client_profile.profile_picture.url }}" 
-                            alt="user profile" class="navbar-item profile"></a>
-                        {% endif %}
-                    {% endif %}
+<body>
+    <div class="page-shell">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dnyt shadow-sm">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-decoration-none" href="{% url 'home' %}">
+                    <span class="brand-mark">◎</span>
+                    <span>HubCraft</span>
+                </a>
 
-                    <!--Toggle btn and username-->
-                    <a class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
-                    href="#" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ user.username }}
-                    </a>
-                    
-                <!--Dropdown Menu-->
-                <ul class="dropdown-menu dropdown-menu-end text-decoration-none bg-dnyt-hover" aria-labelledby="userDropdown">
-                    <li><a class="text-decoration-none dropdown-item" href="{% url 'home' %}">Home</a></li>
-                    <li><a class="text-decoration-none dropdown-item" href="{% url 'about' %}">About</a></li>
+                <div class="ms-auto dropdown d-flex align-items-center gap-2">
                     {% if user.is_authenticated %}
-                    <li><a href="{% url 'profile' %}" class="text-decoration-none dropdown-item">Profile</a></li>
-                    <li>
-                        <form action="{% url 'logout' %}" method="post">
-                            {% csrf_token %}
-                            <input class="text-decoration-none dropdown-item text-danger" type="submit" value="Logout"/>
-                        </form>
-                    </li>
+                        {% if user.designer_profile and user.designer_profile.profile_picture %}
+                            <a href="{% url 'profile' %}"><img src="{{ user.designer_profile.profile_picture.url }}" alt="user profile" class="profile profile-sm"></a>
+                        {% elif user.client_profile and user.client_profile.profile_picture %}
+                            <a href="{% url 'profile' %}"><img src="{{ user.client_profile.profile_picture.url }}" alt="user profile" class="profile profile-sm"></a>
+                        {% else %}
+                            <a href="{% url 'profile' %}" class="profile-badge">{{ user.username|slice:':1'|upper }}</a>
+                        {% endif %}
+
+                        <a class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" href="#" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ user.username }}
+                        </a>
                     {% else %}
-                        <li><a class="text-decoration-none dropdown-item" href="{% url 'login' %}">Login</a></li>
-                        <li><a class="text-decoration-none dropdown-item" href="{% url 'signup' %}">Sign Up</a></li>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Login</a>
                     {% endif %}
-                </ul>
 
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="{% url 'home' %}">Home</a></li>
+                        <li><a class="dropdown-item" href="{% url 'about' %}">About</a></li>
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'profile' %}" class="dropdown-item">Profile</a></li>
+                            <li>
+                                <form action="{% url 'logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button class="dropdown-item text-danger" type="submit">Logout</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li><a class="dropdown-item" href="{% url 'login' %}">Login</a></li>
+                            <li><a class="dropdown-item" href="{% url 'signup' %}">Sign Up</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
 
-    
-    <div class="d-flex" style="padding: 60px;"> 
-        <!--Sidebar-->
-        <div class="bg-dnyt text-white p-5 w-25 br-20 position-fixed" style="height: calc(100vh - 60px); top: 56px; left: 0; overflow-y: auto;">
-            <div class="flex-column m-3 p-2">
-                <ul class="sbar-item-hover">
-                    <li>
-                        <a href="{% url 'dashboard' %}" 
-                           class="row text-decoration-none m-2 text-center">
-                            Dashboard
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{% url 'orders' %}" 
-                           class="row text-decoration-none m-2 text-center">
-                            My orders
-                        </a>
-                    </li>
-                    
-                    {% if user.is_authenticated %}
-                        {% if user.designer_profile %}
-                            <li>
-                                <a href="{% url 'measurements:m_list' %}" class="row text-decoration-none m-2 text-center">
-                                    Measurements(For clients)
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'my_clients' %}" class="row text-decoration-none m-2 text-center">
-                                    My clients
-                                </a>
-                            </li>
-                            <li>
-                                <a href="" class="row text-decoration-none m-2 text-center">
-                                    My works
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'work_new' %}" class="row text-decoration-none m-2 text-center">
-                                    Add new work
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'designer_settings' %}" class="row text-decoration-none m-2 text-center">
-                                    Settings
-                                </a>
-                            </li>
-                        {% elif user.client_profile %}
-                            <li>
-                                <a href="{% url 'measurements:user_list' %}" class="row text-decoration-none m-2 text-center">
-                                    My measurements
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'my_designers' %}" class="row text-decoration-none m-2 text-center">
-                                    Designers
-                                </a>
-                            </li>
-                            <li>
-                                <a href="{% url 'client_settings' %}" class="row text-decoration-none m-2 text-center">
-                                    Settings
-                                </a>
-                            </li>
-                        {% endif%}
-                    {% endif %}
-                </ul>    
-            </div>
-        </div>
+        <div class="app-layout">
+            <aside class="sidebar">
+                <div class="sidebar-inner">
+                    <p class="sidebar-title">Menu</p>
+                    <ul class="nav flex-column gap-1">
+                        <li>
+                            <a href="{% url 'dashboard' %}" class="sidebar-link">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'orders' %}" class="sidebar-link">
+                                My orders
+                            </a>
+                        </li>
 
-        <!--Main content-->
-        <div class="p-5 flex-grow-1" style="margin-left: 250px;">
-            {% block content %}{% endblock content %}
+                        {% if user.is_authenticated %}
+                            {% if user.designer_profile %}
+                                <li>
+                                    <a href="{% url 'measurements:m_list' %}" class="sidebar-link">
+                                        Measurements (for clients)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'my_clients' %}" class="sidebar-link">
+                                        My clients
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="" class="sidebar-link">
+                                        My works
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'work_new' %}" class="sidebar-link">
+                                        Add new work
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'designer_settings' %}" class="sidebar-link">
+                                        Settings
+                                    </a>
+                                </li>
+                            {% elif user.client_profile %}
+                                <li>
+                                    <a href="{% url 'measurements:user_list' %}" class="sidebar-link">
+                                        My measurements
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'my_designers' %}" class="sidebar-link">
+                                        Designers
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'client_settings' %}" class="sidebar-link">
+                                        Settings
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="content-card">
+                    {% block content %}{% endblock content %}
+                </div>
+            </main>
         </div>
     </div>
 
-    <!--jAVAsCRIPT/js-->
     <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>

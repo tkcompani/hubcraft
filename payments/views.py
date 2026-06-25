@@ -1,6 +1,8 @@
+from decimal import Decimal
+
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .models import OrderPayment
+from .models import OrderPayment, Wallet
 from orders.models import Order
 from .services import (
     initialize_paystack_payment,
@@ -42,14 +44,19 @@ def paystack_callback(request):
     verify_pay = verify_paystack_payment(reference=reference)
 
     if verify_pay.get('data', {}).get('status') == "success":
-        # Payment was successful, update the order payment status
         payment.status = "SUCCESS"
         payment.order.is_paid = True
         payment.order.order_status = "PROCESSING"
 
         payment.order.save()
         payment.save()
-        return redirect('payment_success')  # Redirect to a success page
+
+        designer_wallet, _ = Wallet.objects.get_or_create(user=payment.order.order_designer)
+        current_balance = Decimal(str(designer_wallet.pending_balance))
+        designer_wallet.pending_balance = current_balance + (Decimal(payment.amount) / Decimal(100))
+        designer_wallet.save(update_fields=["pending_balance"])
+
+        return redirect('payment_success')
 
     payment.status = "FAILED"
     payment.save()
@@ -66,6 +73,7 @@ def confirm_to_payment(request, order_id):
     # Render the payment page with the order payment details
     return render(request, 'payments/payment_page.html', {'order': order})
 
+#shows payment was successful
 def payment_success(request):
     return render(request, "payments/payment_success.html")
 

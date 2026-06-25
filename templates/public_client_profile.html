@@ -3,34 +3,40 @@
 {% block title %}{{ profile.user.username }}'s Profile{% endblock title %}
 
 {% block content %}
-
-<h2 class="m-5">Profile</h2>
-
-<div class="card alcent w-75 text-center shadow-lg mt-5">
-    <p>
-        {% if profile.profile_picture %}
-            <img class="mt-4 profile" src="{{ profile.profile_picture.url }}" 
-            alt="user's profile image">
-        {% endif %} <!--TO DO add a user profile logo for empty profiles-->
-    </p>
-    <p>Name: {{ profile.full_name }}</p>
-  
-    <br> <a href="{% url 'measurements:add_measurement' profile.user.username %}" 
-    class="btn bg-dnyt text-white m-3 mt-3 alcent">Record measurements for this client</a>
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">Client profile</h2>
+    <p class="text-muted mb-0">View client details and available measurements.</p>
 </div>
 
-<h5 class="mt-4">Use existing measurements of {{ profile.user.username }}</h5>
-<div class="row">
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4 p-md-5 text-center">
+        {% if profile.profile_picture %}
+            <img class="profile mb-3" src="{{ profile.profile_picture.url }}" alt="user's profile image">
+        {% endif %}
+        <h4 class="fw-bold mb-2">{{ profile.full_name }}</h4>
+        <a href="{% url 'measurements:add_measurement' profile.user.username %}" class="btn btn-dark">Record measurements</a>
+    </div>
+</div>
+
+<h5 class="fw-semibold mb-3">Existing measurements for {{ profile.user.username }}</h5>
+<div class="row g-4">
     {% for m in measurements %}
-        <div class="card w-25 m-4 bg-gradient">
-            <p class="fw-bold">{{ m.title }}</p>
-            <p>{{ m.shirt_measurement }}</p>
-            <p>{{ m.trouser_measurement }}</p>
+        <div class="col-lg-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold">{{ m.title }}</h6>
+                    <p class="text-muted mb-1"><strong>Shirt:</strong> {{ m.shirt_measurement }}</p>
+                    <p class="text-muted mb-0"><strong>Trouser:</strong> {{ m.trouser_measurement }}</p>
+                </div>
+            </div>
         </div>
     {% empty %}
-        No reviews yet <strong>:(</strong>!
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body text-muted">No measurements recorded yet.</div>
+            </div>
+        </div>
     {% endfor %}
 </div>
-
 {% endblock content %}
 

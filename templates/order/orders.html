@@ -3,40 +3,43 @@
 {% block title %}Orders{% endblock title %}
 
 {% block content %}
-
-<h2 class="m-5">My Orders</h2>
-
-<div class="m-3 p-3">
-    {% for order in orders %}
-        {% if user.client_profile %}
-            <a href="{% url 'order_detail' order.pk %}" class="text-decoration-none">
-                <div class="card bg-dnyt text-white mt-3 br-20 p-3">
-                    <div class="card-header">
-                        <h6 class="fw-bold text-primary">{{ order.order_item_name }}</h6>
-                        <p class="">OrderID: #{{ order.order_id }}</p>
-                        <p class="">Designer: {{ order.order_designer }}</p>
-                        <p class="">Status: {{ order.order_status }}</p>
-                    </div>
-                    <p class="card-footer text-secondary">Date: {{ order.created_at }}</p>
-                </div>
-            </a>
-        {% elif user.designer_profile %}
-            <a href="{% url 'order_detail' order.pk %}" class="text-decoration-none">
-                <div class="card bg-dnyt text-white mt-3 br-20 p-3">
-                    <div class="card-header">
-                        <h6 class="fw-bold text-primary">{{ order.order_item_name }}</h6>
-                        <p class="">OrderID: #{{ order.order_id }}</p>
-                        <p class="">Client: {{ order.order_maker }}</p>
-                        <p class="">Status: {{ order.order_status }}</p>
-                    </div>
-                    <p class="card-footer text-secondary">Date: {{ order.created_at }}</p>
-                </div>
-            </a>    
-        {% endif %}
-    {% empty %}
-        No orders here yet <strong>:(</strong> !
-    {% endfor %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">My orders</h2>
+    <p class="text-muted mb-0">Track your current projects and order status at a glance.</p>
 </div>
 
+<div class="row g-4">
+    {% for order in orders %}
+        <div class="col-12">
+            <a href="{% url 'order_detail' order.pk %}" class="text-decoration-none">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+                            <div>
+                                <h5 class="fw-semibold mb-2">{{ order.order_item_name }}</h5>
+                                <p class="mb-1 text-muted">Order ID: #{{ order.order_id }}</p>
+                                {% if user.client_profile %}
+                                    <p class="mb-1 text-muted">Designer: {{ order.order_designer }}</p>
+                                {% elif user.designer_profile %}
+                                    <p class="mb-1 text-muted">Client: {{ order.order_maker }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-dark">{{ order.order_status }}</span>
+                                <p class="small text-muted mt-2 mb-0">{{ order.created_at }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-muted">No orders here yet.</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
 {% endblock content %}
 

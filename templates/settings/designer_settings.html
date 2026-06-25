@@ -3,34 +3,42 @@
 {% block title %}Settings{% endblock title %}
 
 {% block content %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">Settings</h2>
+    <p class="text-muted mb-0">Manage your account preferences and sign out securely.</p>
+</div>
 
-<div>
-    <h1 class="m-5">Settings</h1>
-
-    <p class="lead mx-5">General</p>
-    <div class="card w-75 alcent p-2">
-        -- general settings opts here! --
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold">General</h5>
+                <p class="text-muted mb-0">Update your general preferences and platform experience.</p>
+            </div>
+        </div>
     </div>
-
-
-    <p class="lead mx-5">Account</p>
-    <div class="card w-75 alcent p-2">
-        -- account settings opts here! --
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold">Account</h5>
+                <p class="text-muted mb-0">Review your account details and profile information.</p>
+            </div>
+        </div>
     </div>
-
-    <p class="lead mx-5">Security</p>
-    <div class="card w-75 alcent p-2">
-        -- security settings opts here! --
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-semibold">Security</h5>
+                <p class="text-muted mb-0">Keep your account secure and manage access safely.</p>
+            </div>
+        </div>
     </div>
-
-    <p class="lead m-5">Exit platform</p>
-    <div class="alcent">
-        <form action="{% url 'logout' %}" method="post">
+    <div class="col-12">
+        <form action="{% url 'logout' %}" method="post" class="d-inline-block">
             {% csrf_token %}
-            <button type="submit" class="btn br-20 btn-outline-danger shadow">Sign Out</button>
+            <button type="submit" class="btn btn-outline-danger px-4">Sign out</button>
         </form>
     </div>
 </div>
-
 {% endblock content %}
 

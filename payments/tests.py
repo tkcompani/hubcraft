@@ -1,11 +1,12 @@
+from decimal import Decimal
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase
 
 from orders.models import Order
-from payments.models import OrderPayment
-from payments.views import payment_view
+from payments.models import OrderPayment, Wallet
+from payments.views import paystack_callback, payment_view
 
 
 class PaymentViewTests(TestCase):
@@ -36,3 +37,28 @@ class PaymentViewTests(TestCase):
         payment = OrderPayment.objects.get(order=self.order)
         self.assertEqual(payment.status, "PENDING")
         self.assertEqual(payment.amount, 250000)
+
+    @patch("payments.views.verify_paystack_payment")
+    def test_paystack_callback_credits_designer_wallet_on_success(self, mock_verify):
+        designer = get_user_model().objects.create_user(
+            username="designerpay",
+            email="designerpay@example.com",
+            password="testpass123",
+        )
+        self.order.order_designer = designer
+        self.order.save(update_fields=["order_designer"])
+
+        payment = OrderPayment.objects.create(
+            order=self.order,
+            amount=250000,
+            reference="test-ref-123",
+            status="PENDING",
+        )
+        mock_verify.return_value = {"data": {"status": "success"}}
+
+        request = self.factory.get("/payments/paystack-callback/", {"reference": payment.reference})
+        response = paystack_callback(request)
+
+        self.assertEqual(response.status_code, 302)
+        wallet = Wallet.objects.get(user=designer)
+        self.assertEqual(wallet.balance, Decimal("2500.00"))

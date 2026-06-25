@@ -3,13 +3,20 @@
 {% block title %}Confirm on Payment{% endblock title %}
 
 {% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5 text-center">
+                <h2 class="fw-bold mb-3">Pay with <span class="text-success">Paystack</span></h2>
+                <p class="text-muted mb-4">You are about to continue to a secure payment checkout.</p>
 
-<h2 class="m-5">Confirm to pay with <strong class="bg-success text-white br-20">Paystack</strong></h2>
-
-<form method="post">
-    {% csrf_token %}
-    <button type="submit" class="btn bg-dnyt bg-gradient shadow text-white m-5">Pay now</button>
-</form>
-
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-dark px-4">Pay now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock content %}
 
