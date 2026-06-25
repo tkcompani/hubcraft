@@ -18,6 +18,15 @@
         class="btn btn-secondary text-warning bg-gradient shadow-lg">Cancel order</a>
         <a href="{% url 'delete_order' order.pk %}" class="btn btn-outline-danger shadow-lg">Delete</a>
         <!--TO DO = a case only creators can stop their orders and also edit or delete them-->
+
+        {% if order.is_paid %}
+            <p class="m-3 text-success fw-bold">PAID</p>
+        {% else %}
+            <a href="{% url 'confirm_to_payment' order.id %}" 
+            class="btn bg-success bg-gradient text-white">
+                Pay for order
+            </a>
+        {% endif %}
     {% endif %}
 </div>
 

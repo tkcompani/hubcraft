@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-=p=ztjkt(e$93cjzi^^c)%tk%mjl!sqoo&y6yee%bz2b7&vums
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["refined-careful-chigger.ngrok-free.app", "https://refined-careful-chigger.ngrok-free.app", "localhost", "127.0.0.1"]
 
 
 # Application definition
@@ -156,4 +156,11 @@ CRISPY_ALLOWED_TEMPLATE_PACK = 'bootstrap5'
 
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'home'
+
+#Paystack payment integeration assets - test creds now
+PAYSTACK_SECRET_KEY = "sk_test_4197664c65616d6338163e6aaa903088288aecf5"
+PAYSTACK_PUBLIC_KEY = "pk_test_fbdd0cb63e0a72a46d71a9f22f6dda8f00a5c619"
+PAYSTACK_BASE_URL = "https://api.paystack.co"
+
+CSRF_TRUSTED_ORIGINS = ["https://refined-careful-chigger.ngrok-free.app", "http://localhost:8000", "http://127.0.0.1:8000"]
 

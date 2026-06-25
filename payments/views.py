@@ -1,3 +1,73 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 
-# Create your views here.
+from .models import OrderPayment
+from orders.models import Order
+from .services import (
+    initialize_paystack_payment,
+    verify_paystack_payment,
+    payment_reference_generator,
+)
+
+
+def payment_view(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    payment = OrderPayment.objects.create(
+        order=order,
+        amount=int(order.price * 100) if order.price is not None else 0,
+        reference=payment_reference_generator(),
+        status="PENDING",
+    )
+
+    init_pay = initialize_paystack_payment(
+        email=order.order_maker.email,
+        amount=payment.amount / 100,
+        reference=payment.reference,
+    )
+
+    if init_pay and init_pay.get("status") is True:
+        payment.status = "PENDING"
+        payment.save(update_fields=["status"])
+        return redirect(init_pay["data"]["authorization_url"])
+
+    payment.status = "FAILED"
+    payment.save(update_fields=["status"])
+    return render(request, "payments/payment_failed.html", {"message": "Payment Initialization failed!"})
+
+#verify payment
+def paystack_callback(request):
+    reference = request.GET.get("reference")
+    payment = get_object_or_404(OrderPayment, reference=reference)
+
+    verify_pay = verify_paystack_payment(reference=reference)
+
+    if verify_pay.get('data', {}).get('status') == "success":
+        # Payment was successful, update the order payment status
+        payment.status = "SUCCESS"
+        payment.order.is_paid = True
+        payment.order.order_status = "PROCESSING"
+
+        payment.order.save()
+        payment.save()
+        return redirect('payment_success')  # Redirect to a success page
+
+    payment.status = "FAILED"
+    payment.save()
+
+    return redirect("payment_failed")
+
+#confirm to payment
+def confirm_to_payment(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    if request.method == "POST":
+        return redirect("pay_order", order_id=order.id)
+
+    # Render the payment page with the order payment details
+    return render(request, 'payments/payment_page.html', {'order': order})
+
+def payment_success(request):
+    return render(request, "payments/payment_success.html")
+
+
+

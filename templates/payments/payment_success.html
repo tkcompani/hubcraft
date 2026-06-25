@@ -1,0 +1,10 @@
+{% extends "_base.html" %}
+
+{% block title %}Payment Successful{% endblock title %}
+
+{% block content %}
+    <h2 class="m-5"><strong class="bg-success bg-gradient br-20 m-3">✅</strong> Payment Successful</h2>
+    <p class="m-5">Your payment has been processed successfully.</p>
+    <br>
+    <a href="{% url 'orders' %}" class="btn btn-primary bg-gradient m-3 shadow-lg">View my orders</a>
+{% endblock content %}

@@ -1,7 +1,9 @@
 import uuid
+
 from django.db import models
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+
 from .services import generate_order_id
 
 #order model
@@ -37,6 +39,7 @@ class Order(models.Model):
     order_id = models.CharField(default=generate_order_id(), editable=False)
     order_item_name = models.CharField(null=True, blank=True, max_length=50)
     order_item_description = models.TextField(max_length=500, null=True, blank=True)
+    price = models.DecimalField(max_digits=12, decimal_places=2, default=100, null=True, blank=True)
     is_paid = models.BooleanField(default=False)
     order_status = models.CharField(choices=ORDER_STATUS, default='PENDING')
     created_at = models.DateTimeField(auto_now_add=True)
@@ -46,20 +49,4 @@ class Order(models.Model):
 
     def get_absolute_url(self):
         return reverse('orders')
-
-class OrderPayment(models.Model):
-    STATUS = (
-        ("PAID", "paid"),
-        ("PENDING", "pending"),
-    )
-
-    order = models.OneToOneField(
-        Order,
-        on_delete=models.CASCADE,
-        related_name="pay_order",
-    )
-
-    price = models.DecimalField(decimal_places=2, max_digits=9)
-    status = models.CharField(choices=STATUS)
-
 

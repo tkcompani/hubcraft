@@ -30,4 +30,5 @@ urlpatterns = [
     path('reviews/', include('reviews.urls')),
     path('works/', include('works.urls')),
     path('settings/', include('settings.urls')),
+    path('payments/', include('payments.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

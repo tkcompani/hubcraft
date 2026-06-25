@@ -1,0 +1,15 @@
+{% extends "_base.html" %}
+
+{% block title %}Confirm on Payment{% endblock title %}
+
+{% block content %}
+
+<h2 class="m-5">Confirm to pay with <strong class="bg-success text-white br-20">Paystack</strong></h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn bg-dnyt bg-gradient shadow text-white m-5">Pay now</button>
+</form>
+
+{% endblock content %}
+
