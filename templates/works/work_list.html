@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+
+{% block title %}My Works{% endblock title %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">My Works</h2>
+    <p class="text-muted mb-0">Your saved works are as followed!</p>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        {% for work in works %}
+            <a href="{% url 'work_detail' work.pk %}" class="d-block text-decoration-none py-2 border-bottom">• {{ work.title }}</a>
+        {% empty %}
+            <p class="text-muted mb-0">No saved work here!</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}
+

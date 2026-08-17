@@ -31,12 +31,28 @@
                 <h5 class="fw-semibold mb-3">Transaction history</h5>
                 <div class="d-flex flex-column gap-2">
                     <div class="soft-panel p-3">
-                        <div class="fw-semibold">Order payment</div>
-                        <div class="text-muted small">Your completed payments will appear here.</div>
-                    </div>
+                        <div class="fw-semibold mb-2">Order payment</div>
+                            {% for tx in tx_orders %}
+                                <div class="soft-panel p-3">
+                                    <div class="bg-success text-white br-20 w-25 text-center text-end fw-semibold">{{ tx.status }}</div>
+                                    <div class="fw-bold m-2">Amount: GHS {{ tx.amount }}</div>
+                                    <div class="text-muted small"><p class="bg-dark text-primary br-20 w-25 text-center mt-2">{{ tx.tx_type }}</p>Paid {{ tx.created_at }}</div>
+                                </div>
+                            {% empty %}
+                                <div class="text-muted small">Your completed payments will appear here.</div>
+                            {% endfor %}
+                        </div>
                     <div class="soft-panel p-3">
                         <div class="fw-semibold">Wallet top-up</div>
-                        <div class="text-muted small">Balance activity will appear once your backend is connected.</div>
+                            {% for tx in tx_withdraws %}
+                                <div class="soft-panel p-3">
+                                    <div class="bg-dark text-white br-20 w-25 text-center fw-semibold">{{ tx.status }}</div>
+                                    <div class="fw-bold m-2">Amount: GHS {{ tx.amount }}</div>
+                                    <div class="text-muted small"><p class="bg-dark text-primary br-20 w-25 text-center mt-2">{{ tx.tx_type }}</p>Confirmed {{ tx.created_at }}</div>
+                                </div>
+                            {% empty %}
+                                <div class="text-muted small">Your balance activities will appear here.</div>
+                            {% endfor %}
                     </div>
                 </div>
             </div>

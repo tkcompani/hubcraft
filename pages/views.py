@@ -17,7 +17,7 @@ from works.forms import WorkForm
 from django.contrib.auth import get_user_model
 from reviews.models import Review
 from django.db.models import Avg
-from payments.models import Wallet
+from payments.models import Wallet, Transaction
 
 #Home view
 def homepage_view(request):
@@ -50,11 +50,15 @@ def designer_dashboard(request):
     measurements = Measurement.objects.filter(designer=request.user)
     orders = Order.objects.filter(order_designer=request.user)
     wallet, _ = Wallet.objects.get_or_create(user=request.user)
+    tx_withdraws = Transaction.objects.filter(user=request.user, tx_type="WITHDRAWAL")
+    tx_deposits = Transaction.objects.filter(user=request.user, tx_type="DEPOSIT")
 
     return render(request, "designer_dashboard.html", {
             'measurements': measurements,
             'orders': orders,
             'wallet': wallet,
+            'tx_withdraws': tx_withdraws,
+            'tx_deposits': tx_deposits,
         }
         )
 
@@ -64,11 +68,17 @@ def client_dashboard(request):
     user_measurements = ClientMeasurement.objects.filter(user=request.user)
     orders = Order.objects.filter(order_maker=request.user)
     wallet, _ = Wallet.objects.get_or_create(user=request.user)
+    tx_deposits = Transaction.objects.filter(user=request.user, tx_type="DEPOSIT")
+    tx_withdraws = Transaction.objects.filter(user=request.user, tx_type="WITHDRAWAL")
+    tx_orders = Transaction.objects.filter(user=request.user, tx_type="PAY ORDER")
 
     return render(request, "client_dashboard.html", {
         "user_measurements": user_measurements,
         "orders": orders,
         "wallet": wallet,
+        "tx_deposits": tx_deposits,
+        "tx_withdraws": tx_withdraws,
+        "tx_orders": tx_orders,
     }
     )
 

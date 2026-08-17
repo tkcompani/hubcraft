@@ -60,6 +60,11 @@
                     <p class="sidebar-title">Menu</p>
                     <ul class="nav flex-column gap-1">
                         <li>
+                            <a href="{% url 'home' %}" class="sidebar-link">
+                                Home
+                            </a>
+                        </li>
+                        <li>
                             <a href="{% url 'dashboard' %}" class="sidebar-link">
                                 Dashboard
                             </a>
@@ -83,7 +88,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="" class="sidebar-link">
+                                    <a href="{% url 'work_list' %}" class="sidebar-link">
                                         My works
                                     </a>
                                 </li>

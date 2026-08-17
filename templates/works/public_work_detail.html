@@ -1,0 +1,28 @@
+{% extends "_base.html" %}
+
+{% block title %}Detail | {{ work.title }}{% endblock title %}
+
+{% block content %}
+<div class="page-hero">
+    <h2 class="fw-bold mb-2">{{ work.title }}</h2>
+    <p class="text-muted mb-0">View the project details and manage the entry.</p>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4">
+        {% if work.work_image %}
+            <img src="{{ work.work_image.url }}" alt="{{ work.title }}" class="img-fluid rounded-4 mb-4" style="max-height: 320px; object-fit: cover;">
+        {% endif %}
+        <p class="mb-3">{{ work.description }}</p>
+        <p class="mb-2"><strong>Status:</strong> {% if work.is_completed %}Completed{% else %}Ongoing project{% endif %}</p>
+        <p class="mb-4"><strong>Date:</strong> {{ work.created_at }}</p>
+
+        {% if user.client_profile %}
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'order_new' work.owner.username %}" class="btn btn-dark alcent">Order from designer</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
+

@@ -36,7 +36,7 @@
                     </div>
                     <form method="post" class="d-flex gap-2 align-items-center">
                         {% csrf_token %}
-                        <input type="number" class="form-control" name="payout_amount" placeholder="Amount" step="0.01" min="0.01" style="max-width: 160px;">
+                        <input type="number" class="form-control" name="payout_amount" placeholder="Amount" step="1.00" min="12.00" style="max-width: 160px;">
                         <button type="submit" class="btn btn-dark">Request payout</button>
                     </form>
                 </div>

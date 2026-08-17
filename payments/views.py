@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from django.shortcuts import render, redirect, get_object_or_404
 
-from .models import OrderPayment, Wallet
+from .models import OrderPayment, Wallet, Transaction
 from orders.models import Order
 from .services import (
     initialize_paystack_payment,
@@ -55,6 +55,14 @@ def paystack_callback(request):
         current_balance = Decimal(str(designer_wallet.pending_balance))
         designer_wallet.pending_balance = current_balance + (Decimal(payment.amount) / Decimal(100))
         designer_wallet.save(update_fields=["pending_balance"])
+
+        #create transaction history obj
+        Transaction.objects.create(
+            user=payment.order.order_maker,
+            tx_type="PAY ORDER",
+            amount=Decimal(payment.amount) / Decimal(100),
+            status="APPROVED",
+        )
 
         return redirect('payment_success')
 
