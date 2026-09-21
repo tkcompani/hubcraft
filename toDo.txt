@@ -1,0 +1,2 @@
+- check day status: be it day time, afternoon, or evening; use FastAPI- for making, django - receive am
+
