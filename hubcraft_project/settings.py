@@ -53,7 +53,7 @@ INSTALLED_APPS = [
     'works.apps.WorksConfig',
     'reviews.apps.ReviewsConfig',
     'settings.apps.SettingsConfig',
-    #cirspy fam
+    #crispy fam
     'crispy_forms',
     'crispy_bootstrap5',
 ]
