@@ -26,10 +26,16 @@ import http.client as http_client
 import socket
 import json
 import requests
+import os
+
+from dotenv import load_env
+
+# init environment vars
+load_env()
 
 #creds
-PAYSTACK_SECRET_KEY = "sk_test_4197664c65616d6338163e6aaa903088288aecf5"
-PAYSTACK_PUBLIC_KEY = "pk_test_fbdd0cb63e0a72a46d71a9f22f6dda8f00a5c619"
+PAYSTACK_SECRET_KEY = os.environ.get("PAY_SECRET_KEY", "")
+PAYSTACK_PUBLIC_KEY = os.environ.get("PAY_PUBLIC_KEY", "")
 PAYSTACK_BASE_URL = "https://api.paystack.co"
 
 
